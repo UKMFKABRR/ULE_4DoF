@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<!--
+  Gazebo extensions for ROS 2 Humble.
+
+  Humble pairs with Gazebo Fortress (ignition-gazebo6, installed by
+  ros-humble-desktop-full / ros-humble-ros-gz). Port of the ROS1
+  ule_assembly.gazebo file:
+    libgazebo_ros_control.so   -> gz_ros2_control-system (gz_ros2_control)
+    libgazebo_ros_ft_sensor.so -> Gazebo force_torque sensor on joint Rev1,
+                                  bridged to the ROS topic /Rev1_sensor_topic
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Silver, same colour as the original Gazebo/Silver material -->
+  <xacro:macro name="ule_link_gazebo" params="link">
+    <gazebo reference="${link}">
+      <mu1>0.2</mu1>
+      <mu2>0.2</mu2>
+      <selfCollide>true</selfCollide>
+      <visual>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.7 0.7 0.7 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:macro name="ule_gazebo" params="controllers_file">
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system"
+              name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>${controllers_file}</parameters>
+      </plugin>
+    </gazebo>
+
+    <xacro:ule_link_gazebo link="base_link"/>
+    <xacro:ule_link_gazebo link="Solid_2_v1_1"/>
+    <xacro:ule_link_gazebo link="Solid_3_v1_1"/>
+    <xacro:ule_link_gazebo link="Solid_4_v1_1"/>
+    <xacro:ule_link_gazebo link="Solid_5_v1_1"/>
+
+    <!-- Force/torque sensing on the shoulder joint (was Rev1_sensor_topic).
+         Needs the ForceTorque system, which worlds/ule_empty.sdf loads. -->
+    <gazebo reference="Rev1">
+      <sensor name="Rev1_ft_sensor" type="force_torque">
+        <always_on>true</always_on>
+        <update_rate>100.0</update_rate>
+        <topic>Rev1_sensor_topic</topic>
+        <force_torque>
+          <frame>child</frame>
+          <measure_direction>child_to_parent</measure_direction>
+        </force_torque>
+      </sensor>
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>

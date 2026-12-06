@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<!--
+  ros2_control interface for the four revolute joints.
+  Replaces the ROS1 <transmission> blocks (ule_assembly.trans): every joint is
+  still driven through an effort interface, exactly like the original
+  EffortJointInterface + effort_controllers/JointPositionController setup.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="ule_joint_interface" params="joint max_effort initial">
+    <joint name="${joint}">
+      <command_interface name="effort">
+        <param name="min">-${max_effort}</param>
+        <param name="max">${max_effort}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">${initial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="ule_ros2_control" params="name plugin">
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <plugin>${plugin}</plugin>
+      </hardware>
+      <!-- effort limit = 100 N·m, same as <limit effort="100"> in the URDF -->
+      <xacro:ule_joint_interface joint="Rev1" max_effort="100" initial="0.0"/>
+      <xacro:ule_joint_interface joint="Rev2" max_effort="100" initial="0.0"/>
+      <xacro:ule_joint_interface joint="Rev3" max_effort="100" initial="0.0"/>
+      <xacro:ule_joint_interface joint="Rev4" max_effort="100" initial="0.0"/>
+    </ros2_control>
+  </xacro:macro>
+
+</robot>

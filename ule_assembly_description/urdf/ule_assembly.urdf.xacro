@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<!--
+  ROS 2 Humble entry point for the ULE 4-DoF upper limb exoskeleton.
+
+  xacro arguments
+    use_sim        true  -> add the ros2_control block that drives Gazebo (default)
+                   false -> plain robot model (RViz only, no controllers)
+    fix_to_world   true  -> weld base_link to the Gazebo world so the frame does
+                            not tip over (default)
+    base_height    height (m) of base_link above the ground when welded.
+                   Default 0.4: at the zero pose the forearm mesh reaches
+                   2 cm below base_link's origin, so with the base on the
+                   floor the forearm hits the ground and the elbow cannot
+                   reach 0 rad. 0.4 m clears the whole workspace, like
+                   mounting the exoskeleton on a stand.
+-->
+<robot name="ule_assembly" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="use_sim" default="true"/>
+  <xacro:arg name="fix_to_world" default="true"/>
+  <xacro:arg name="base_height" default="0.4"/>
+  <xacro:arg name="controllers_file"
+             default="$(find ule_assembly_description)/config/controllers.yaml"/>
+
+  <xacro:include filename="$(find ule_assembly_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find ule_assembly_description)/urdf/ule_assembly_core.xacro"/>
+
+  <xacro:if value="$(arg fix_to_world)">
+    <link name="world"/>
+    <joint name="world_to_base" type="fixed">
+      <parent link="world"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 $(arg base_height)" rpy="0 0 0"/>
+    </joint>
+  </xacro:if>
+
+  <xacro:if value="$(arg use_sim)">
+    <xacro:include filename="$(find ule_assembly_description)/urdf/ule_assembly.ros2_control.xacro"/>
+    <xacro:include filename="$(find ule_assembly_description)/urdf/ule_assembly.gazebo.xacro"/>
+    <xacro:ule_ros2_control name="GazeboSystem"
+                            plugin="gz_ros2_control/GazeboSimSystem"/>
+    <xacro:ule_gazebo controllers_file="$(arg controllers_file)"/>
+  </xacro:if>
+
+</robot>
