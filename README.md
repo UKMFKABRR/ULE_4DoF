@@ -120,6 +120,8 @@ is reduced by 10 %.
   `gazebo_ros_video` plugin. It uses the controller state and `/rehab/status`, which both
   `rehab_controller.py` and `rom_gui` publish.
 
+###Figure of the simulation
+
 <img width="1600" height="828" alt="image" src="https://github.com/user-attachments/assets/779288bb-0b4d-4a85-b574-9b0ff6561852" />
 
   
