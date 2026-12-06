@@ -71,3 +71,5 @@ Joint states: `/joint_states`. Rev1 force/torque: `/Rev1_sensor_topic`
 
 `ule_python/scripts/*.py` are the original ROS 1 (rospy) scripts and are not installed;
 to port them, publish a `Float64MultiArray` of 5 joint angles to `/position_controller/commands`.
+<img width="1576" height="909" alt="image" src="https://github.com/user-attachments/assets/817dbe1b-2b2e-42f1-96ad-fb58d31753ba" />
+
