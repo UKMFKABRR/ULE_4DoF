@@ -1,0 +1,52 @@
+# ros2_control configuration for the ULE 4-DoF exoskeleton (ROS 2 Humble).
+#
+# Port of the ROS1 launch/controller.yaml:
+#   joint_state_controller/JointStateController
+#       -> joint_state_broadcaster/JointStateBroadcaster
+#   4 x effort_controllers/JointPositionController (one per joint, PID)
+#       -> 1 x joint_trajectory_controller/JointTrajectoryController that
+#          commands effort with the same per-joint PID gains.
+#
+# Command it on /arm_controller/joint_trajectory (trajectory_msgs/JointTrajectory)
+# or the /arm_controller/follow_joint_trajectory action. The ule_python nodes
+# do this for you.
+
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz, matches the 1 ms Gazebo physics step
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - Rev1
+      - Rev2
+      - Rev3
+      - Rev4
+    command_interfaces:
+      - effort
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: true
+    open_loop_control: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 0.0
+    # Effort PID gains, tuned for Gazebo Fortress (DART, 1 ms step).
+    # The ROS1 values (Rev1 p200 i0.01 d10, Rev2 p100 i0.01 d10,
+    # Rev3 p500 i10.01 d30, Rev4 p200 i0.01 d30) make the light forearm and
+    # wrist links oscillate and saturate at 100 N·m here: d * dt / inertia must
+    # stay well below 2, and the wrist link's inertia is only ~7e-4 kg·m².
+    gains:
+      Rev1: {p: 200.0, i: 5.0, d: 5.0, i_clamp: 5.0}
+      Rev2: {p: 200.0, i: 5.0, d: 5.0, i_clamp: 5.0}
+      Rev3: {p: 200.0, i: 5.0, d: 4.0, i_clamp: 5.0}
+      Rev4: {p: 20.0, i: 0.5, d: 0.25, i_clamp: 1.0}
