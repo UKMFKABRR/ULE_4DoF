@@ -40,7 +40,7 @@ def robot_nodes(context):
     spawn = Node(
         package='gazebo_ros', executable='spawn_entity.py', output='screen',
         arguments=['-topic', 'robot_description', '-entity', 'ule_assembly',
-                   '-z', MOUNT_HEIGHT])
+                   '-z', MOUNT_HEIGHT, '-timeout', '120'])
     jsb = Node(package='controller_manager', executable='spawner',
                arguments=['joint_state_broadcaster'])
     rehab = Node(package='controller_manager', executable='spawner',
