@@ -4,6 +4,21 @@
 <xacro:include filename="$(find ule_assembly_description)/urdf/materials.xacro" />
 <xacro:include filename="$(find ule_assembly_description)/urdf/ule_assembly.trans" />
 <xacro:include filename="$(find ule_assembly_description)/urdf/ule_assembly.gazebo" />
+
+<!-- patient:=true straps a patient's right arm into the exoskeleton (rehab.launch.py) -->
+<xacro:arg name="patient" default="false"/>
+<xacro:arg name="patient_mass" default="60.0"/>
+<xacro:if value="$(arg patient)">
+  <xacro:include filename="$(find ule_assembly_description)/urdf/patient_arm.xacro" />
+</xacro:if>
+<!-- Anchor the exoskeleton frame to the world so it does not tip over -->
+<link name="world"/>
+<joint name="world_fixed" type="fixed">
+  <parent link="world"/>
+  <child link="base_link"/>
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+</joint>
+
 <link name="base_link">
   <inertial>
     <origin xyz="-0.022012879362131157 -0.019220083171915193 0.2816005117351987" rpy="0 0 0"/>
@@ -115,6 +130,7 @@
   <child link="Solid_2_v1_1"/>
   <axis xyz="1.0 0.0 0.0"/>
   <limit upper="0.0" lower="-1.22173" effort="100" velocity="100"/>
+  <dynamics damping="0.5" friction="0.0"/>
 </joint>
 
 <joint name="Rev2" type="revolute">
@@ -123,14 +139,43 @@
   <child link="Solid_3_v1_1"/>
   <axis xyz="-0.0 1.0 0.0"/>
   <limit upper="0.0" lower="-2.094395" effort="100" velocity="100"/>
+  <dynamics damping="0.5" friction="0.0"/>
+</joint>
+
+<!-- Shoulder internal/external rotation (simulation only: the physical ULE is
+     4-DoF). Rotates the elbow + forearm about the humeral (upper-arm) axis,
+     which runs vertically through the upper-arm cuff at home pose.
+     Positive = internal rotation (forearm towards the body) for the right arm. -->
+<link name="shoulder_rot_link">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.05"/>
+    <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" iyz="0" ixz="0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><cylinder radius="0.05" length="0.025"/></geometry>
+    <material name="silver"/>
+  </visual>
+</link>
+
+<joint name="Rev5" type="revolute">
+  <origin xyz="0 0.038 -0.20" rpy="0 0 0"/>
+  <parent link="Solid_3_v1_1"/>
+  <child link="shoulder_rot_link"/>
+  <axis xyz="0.0 0.0 1.0"/>
+  <limit upper="0.785398" lower="-1.047198" effort="100" velocity="100"/>
+  <dynamics damping="0.5" friction="0.0"/>
 </joint>
 
 <joint name="Rev3" type="revolute">
-  <origin xyz="-2.9e-05 0.012 -0.22497" rpy="0 0 0"/>
-  <parent link="Solid_3_v1_1"/>
+  <!-- original Solid_3 to Rev3 offset (-2.9e-05 0.012 -0.22497) minus the Rev5 offset -->
+  <origin xyz="-2.9e-05 -0.026 -0.02497" rpy="0 0 0"/>
+  <parent link="shoulder_rot_link"/>
   <child link="Solid_4_v1_1"/>
   <axis xyz="-0.0 1.0 0.0"/>
   <limit upper="1.570796" lower="-0.698132" effort="100" velocity="100"/>
+  <dynamics damping="0.5" friction="0.0"/>
 </joint>
 
 <joint name="Rev4" type="revolute">
@@ -139,6 +184,7 @@
   <child link="Solid_5_v1_1"/>
   <axis xyz="-0.0 0.0 1.0"/>
   <limit upper="1.047198" lower="-1.134464" effort="100" velocity="100"/>
+  <dynamics damping="0.5" friction="0.0"/>
 </joint>
 
 

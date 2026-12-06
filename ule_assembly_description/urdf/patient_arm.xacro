@@ -1,0 +1,78 @@
+<?xml version="1.0" ?>
+<!-- Patient's right arm strapped into the ULE (upper-arm cuff, forearm brace, hand
+     on the handle). Each segment is fixed to the exoskeleton link it rides on, so
+     Gazebo lumps the segment mass into that link: the controller feels the arm load.
+     Segment masses use Winter's anthropometric fractions of total body mass. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:property name="m_body" value="$(arg patient_mass)"/>
+<xacro:property name="m_upper" value="${0.028 * m_body}"/>
+<xacro:property name="m_fore" value="${0.016 * m_body}"/>
+<xacro:property name="m_hand" value="${0.006 * m_body}"/>
+
+<xacro:property name="rgba_skin" value="0.87 0.70 0.58 1"/>
+<xacro:property name="rgba_gown" value="0.55 0.72 0.85 1"/>
+<material name="skin"><color rgba="${rgba_skin}"/></material>
+<material name="gown"><color rgba="${rgba_gown}"/></material>
+
+<!-- Solid cylinder along its local z axis -->
+<xacro:macro name="cyl_inertia" params="m r l">
+  <inertia ixx="${m * (3*r*r + l*l) / 12}" iyy="${m * (3*r*r + l*l) / 12}"
+           izz="${m * r * r / 2}" ixy="0" ixz="0" iyz="0"/>
+</xacro:macro>
+
+<xacro:macro name="patient_segment" params="name parent xyz rpy *geometry material mass inertia_r inertia_l">
+  <link name="${name}">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${mass}"/>
+      <xacro:cyl_inertia m="${mass}" r="${inertia_r}" l="${inertia_l}"/>
+    </inertial>
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry><xacro:insert_block name="geometry"/></geometry>
+      <material name="${material}"/>
+    </visual>
+  </link>
+  <joint name="${name}_strap" type="fixed">
+    <parent link="${parent}"/>
+    <child link="${name}"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <!-- Gazebo ignores URDF colours: give the lumped visual an explicit material -->
+  <xacro:property name="rgba" value="${rgba_gown if material == 'gown' else rgba_skin}"/>
+  <gazebo reference="${name}">
+    <visual>
+      <material><ambient>${rgba}</ambient><diffuse>${rgba}</diffuse><specular>0.1 0.1 0.1 1</specular></material>
+    </visual>
+  </gazebo>
+</xacro:macro>
+
+<!-- Upper arm in the shoulder/upper-arm cuff (Solid_3, frame at Rev2) -->
+<xacro:patient_segment name="patient_upper_arm" parent="Solid_3_v1_1"
+    xyz="0 0.038 -0.10" rpy="0 0 0" material="gown"
+    mass="${m_upper}" inertia_r="0.042" inertia_l="0.19">
+  <cylinder radius="0.042" length="0.19"/>
+</xacro:patient_segment>
+
+<!-- Elbow + forearm on the forearm brace (Solid_4, frame at Rev3) -->
+<xacro:patient_segment name="patient_elbow" parent="Solid_4_v1_1"
+    xyz="0 0.026 0.042" rpy="0 0 0" material="skin"
+    mass="0.01" inertia_r="0.04" inertia_l="0.04">
+  <sphere radius="0.045"/>
+</xacro:patient_segment>
+
+<xacro:patient_segment name="patient_forearm" parent="Solid_4_v1_1"
+    xyz="0.145 0.026 0.062" rpy="0 ${pi/2} 0" material="skin"
+    mass="${m_fore}" inertia_r="0.036" inertia_l="0.29">
+  <cylinder radius="0.036" length="0.29"/>
+</xacro:patient_segment>
+
+<!-- Hand gripping the handle (Solid_5, frame at Rev4) -->
+<xacro:patient_segment name="patient_hand" parent="Solid_5_v1_1"
+    xyz="0.052 0 0.06" rpy="0 0 0" material="skin"
+    mass="${m_hand}" inertia_r="0.04" inertia_l="0.09">
+  <box size="0.10 0.055 0.09"/>
+</xacro:patient_segment>
+
+</robot>
