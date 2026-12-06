@@ -1,0 +1,53 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Direct joint-position streaming (gazebo.launch.py, ule_demo.py)
+    position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    # Smooth, time-parameterised therapy trajectories (rehab.launch.py,
+    # rehab_controller.py). Claims the same joints: only one of the two
+    # controllers can be active at a time.
+    rehab_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+position_controller:
+  ros__parameters:
+    joints:
+      - Rev1
+      - Rev2
+      - Rev3
+      - Rev4
+      - Rev5  # shoulder internal/external rotation (sim only)
+
+rehab_trajectory_controller:
+  ros__parameters:
+    joints:
+      - Rev1
+      - Rev2
+      - Rev3
+      - Rev4
+      - Rev5  # shoulder internal/external rotation (sim only)
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    open_loop_control: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 1.0
+      # Abort the exercise if a joint lags its target by more than this (rad):
+      # e.g. the patient resists/spasms against the device.
+      Rev1: {trajectory: 0.35, goal: 0.05}
+      Rev2: {trajectory: 0.35, goal: 0.05}
+      Rev3: {trajectory: 0.35, goal: 0.05}
+      Rev4: {trajectory: 0.35, goal: 0.05}
+      Rev5: {trajectory: 0.35, goal: 0.05}

@@ -1,0 +1,291 @@
+<?xml version="1.0"?>
+<!-- Rehabilitation clinic world for the 4-DoF ULE.
+     Generated layout: the ULE is spawned on the mount pedestal at z = 0.65 m,
+     with a seated patient whose right arm is strapped into the exoskeleton
+     (the right arm itself is part of the robot model, see urdf/patient_arm.xacro). -->
+<sdf version="1.6">
+<world name="rehab_room">
+  <gravity>0 0 -9.81</gravity>
+  <physics type="ode">
+    <max_step_size>0.001</max_step_size>
+    <real_time_factor>1</real_time_factor>
+    <real_time_update_rate>1000</real_time_update_rate>
+  </physics>
+  <scene>
+    <ambient>0.55 0.55 0.55 1</ambient>
+    <background>0.85 0.90 0.95 1</background>
+    <shadows>false</shadows>
+    <grid>false</grid>
+  </scene>
+  <gui fullscreen="0">
+    <camera name="user_camera">
+      <pose>2.1 -1.9 1.65 0 0.28 2.36</pose>
+    </camera>
+  </gui>
+  <light name="sun" type="directional">
+    <cast_shadows>false</cast_shadows>
+    <pose>0 0 10 0 0 0</pose>
+    <diffuse>0.8 0.8 0.8 1</diffuse>
+    <specular>0.2 0.2 0.2 1</specular>
+    <direction>-0.4 0.3 -0.9</direction>
+  </light>
+  <light name="ceiling_lamp" type="point">
+    <cast_shadows>false</cast_shadows>
+    <pose>0.5 0 2.7 0 0 0</pose>
+    <diffuse>0.6 0.6 0.55 1</diffuse>
+    <specular>0.1 0.1 0.1 1</specular>
+    <attenuation><range>8</range><constant>0.5</constant><linear>0.05</linear><quadratic>0.01</quadratic></attenuation>
+  </light>
+  <model name="rehab_room">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="link">
+      <visual name="floor"><pose>0.5 0 -0.01 0 0 0</pose><geometry><box><size>8 7 0.02</size></box></geometry><material><ambient>0.8 0.78 0.72 1.0</ambient><diffuse>0.8 0.78 0.72 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="floor_c"><pose>0.5 0 -0.01 0 0 0</pose><geometry><box><size>8 7 0.02</size></box></geometry></collision>
+      <visual name="mat_zone"><pose>-1.8 -1.9 0.006 0 0 0</pose><geometry><box><size>2.0 1.2 0.012</size></box></geometry><material><ambient>0.25 0.45 0.7 1.0</ambient><diffuse>0.25 0.45 0.7 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="mat_zone_c"><pose>-1.8 -1.9 0.006 0 0 0</pose><geometry><box><size>2.0 1.2 0.012</size></box></geometry></collision>
+      <visual name="wall_n"><pose>0.5 3.5 1.4 0 0 0</pose><geometry><box><size>8 0.1 2.8</size></box></geometry><material><ambient>0.93 0.93 0.88 1.0</ambient><diffuse>0.93 0.93 0.88 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="wall_n_c"><pose>0.5 3.5 1.4 0 0 0</pose><geometry><box><size>8 0.1 2.8</size></box></geometry></collision>
+      <visual name="wall_s"><pose>0.5 -3.5 1.4 0 0 0</pose><geometry><box><size>8 0.1 2.8</size></box></geometry><material><ambient>0.93 0.93 0.88 1.0</ambient><diffuse>0.93 0.93 0.88 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="wall_s_c"><pose>0.5 -3.5 1.4 0 0 0</pose><geometry><box><size>8 0.1 2.8</size></box></geometry></collision>
+      <visual name="wall_w"><pose>-3.5 0 1.4 0 0 0</pose><geometry><box><size>0.1 7 2.8</size></box></geometry><material><ambient>0.93 0.93 0.88 1.0</ambient><diffuse>0.93 0.93 0.88 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="wall_w_c"><pose>-3.5 0 1.4 0 0 0</pose><geometry><box><size>0.1 7 2.8</size></box></geometry></collision>
+      <visual name="skirting_n"><pose>0.5 3.44 0.06 0 0 0</pose><geometry><box><size>8 0.12 0.12</size></box></geometry><material><ambient>0.35 0.55 0.6 1.0</ambient><diffuse>0.35 0.55 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="skirting_n_c"><pose>0.5 3.44 0.06 0 0 0</pose><geometry><box><size>8 0.12 0.12</size></box></geometry></collision>
+      <visual name="skirting_w"><pose>-3.44 0 0.06 0 0 0</pose><geometry><box><size>0.12 7 0.12</size></box></geometry><material><ambient>0.35 0.55 0.6 1.0</ambient><diffuse>0.35 0.55 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="skirting_w_c"><pose>-3.44 0 0.06 0 0 0</pose><geometry><box><size>0.12 7 0.12</size></box></geometry></collision>
+      <visual name="window"><pose>1.2 3.44 1.6 0 0 0</pose><geometry><box><size>2.0 0.02 1.0</size></box></geometry><material><ambient>0.6 0.8 0.95 1.0</ambient><diffuse>0.6 0.8 0.95 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="window_c"><pose>1.2 3.44 1.6 0 0 0</pose><geometry><box><size>2.0 0.02 1.0</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="rehab_chair">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="link">
+      <visual name="mount_plate"><pose>0.15 0.02 0.015 0 0 0</pose><geometry><box><size>0.55 0.6 0.03</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="mount_plate_c"><pose>0.15 0.02 0.015 0 0 0</pose><geometry><box><size>0.55 0.6 0.03</size></box></geometry></collision>
+      <visual name="mount_column"><pose>-0.048 -0.011 0.34 0 0 0</pose><geometry><box><size>0.14 0.14 0.62</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="mount_column_c"><pose>-0.048 -0.011 0.34 0 0 0</pose><geometry><box><size>0.14 0.14 0.62</size></box></geometry></collision>
+      <visual name="mount_cap"><pose>-0.048 -0.011 0.64 0 0 0</pose><geometry><box><size>0.24 0.24 0.02</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="mount_cap_c"><pose>-0.048 -0.011 0.64 0 0 0</pose><geometry><box><size>0.24 0.24 0.02</size></box></geometry></collision>
+      <visual name="seat"><pose>0.3 0.075 0.44 0 0 0</pose><geometry><box><size>0.44 0.35 0.06</size></box></geometry><material><ambient>0.15 0.3 0.55 1.0</ambient><diffuse>0.15 0.3 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="seat_c"><pose>0.3 0.075 0.44 0 0 0</pose><geometry><box><size>0.44 0.35 0.06</size></box></geometry></collision>
+      <visual name="lumbar"><pose>0.05 0.05 0.54 0 0 0</pose><geometry><box><size>0.04 0.3 0.14</size></box></geometry><material><ambient>0.15 0.3 0.55 1.0</ambient><diffuse>0.15 0.3 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="lumbar_c"><pose>0.05 0.05 0.54 0 0 0</pose><geometry><box><size>0.04 0.3 0.14</size></box></geometry></collision>
+      <visual name="leg0"><pose>0.12 -0.07 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg0_c"><pose>0.12 -0.07 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry></collision>
+      <visual name="leg1"><pose>0.12 0.22 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg1_c"><pose>0.12 0.22 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry></collision>
+      <visual name="leg2"><pose>0.48 -0.07 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg2_c"><pose>0.48 -0.07 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry></collision>
+      <visual name="leg3"><pose>0.48 0.22 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg3_c"><pose>0.48 0.22 0.21 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.4</length></cylinder></geometry></collision>
+      <visual name="armrest_l"><pose>0.3 0.27 0.66 0 0 0</pose><geometry><box><size>0.36 0.06 0.03</size></box></geometry><material><ambient>0.15 0.3 0.55 1.0</ambient><diffuse>0.15 0.3 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="armrest_l_c"><pose>0.3 0.27 0.66 0 0 0</pose><geometry><box><size>0.36 0.06 0.03</size></box></geometry></collision>
+      <visual name="armrest_post_l"><pose>0.3 0.27 0.56 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.2</length></cylinder></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="armrest_post_l_c"><pose>0.3 0.27 0.56 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.2</length></cylinder></geometry></collision>
+    </link>
+  </model>
+  <model name="patient">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="link">
+      <visual name="hips"><pose>0.21 0.02 0.53 0 0 0</pose><geometry><box><size>0.24 0.32 0.12</size></box></geometry><material><ambient>0.25 0.27 0.32 1.0</ambient><diffuse>0.25 0.27 0.32 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="torso"><pose>0.17 0.02 0.8 0 0 0</pose><geometry><box><size>0.2 0.32 0.44</size></box></geometry><material><ambient>0.55 0.72 0.85 1.0</ambient><diffuse>0.55 0.72 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="chest"><pose>0.17 0.02 0.92 0 0 0</pose><geometry><cylinder><radius>0.16</radius><length>0.2</length></cylinder></geometry><material><ambient>0.55 0.72 0.85 1.0</ambient><diffuse>0.55 0.72 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="shoulder_r"><pose>0.073 -0.165 1.003 0 0 0</pose><geometry><sphere><radius>0.055</radius></sphere></geometry><material><ambient>0.55 0.72 0.85 1.0</ambient><diffuse>0.55 0.72 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="shoulder_l"><pose>0.12 0.205 1 0 0 0</pose><geometry><sphere><radius>0.055</radius></sphere></geometry><material><ambient>0.55 0.72 0.85 1.0</ambient><diffuse>0.55 0.72 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="neck"><pose>0.17 0.02 1.07 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>0.1</length></cylinder></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="head"><pose>0.17 0.02 1.19 0 0 0</pose><geometry><sphere><radius>0.1</radius></sphere></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="hair"><pose>0.155 0.02 1.21 0 0 0</pose><geometry><sphere><radius>0.102</radius></sphere></geometry><material><ambient>0.15 0.1 0.07 1.0</ambient><diffuse>0.15 0.1 0.07 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="nose"><pose>0.27 0.02 1.185 0 0 0</pose><geometry><sphere><radius>0.018</radius></sphere></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="eye_r"><pose>0.262 -0.015 1.215 0 0 0</pose><geometry><sphere><radius>0.012</radius></sphere></geometry><material><ambient>0.1 0.1 0.1 1.0</ambient><diffuse>0.1 0.1 0.1 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="eye_l"><pose>0.262 0.055 1.215 0 0 0</pose><geometry><sphere><radius>0.012</radius></sphere></geometry><material><ambient>0.1 0.1 0.1 1.0</ambient><diffuse>0.1 0.1 0.1 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_upper_arm"><pose>0.13 0.2075 0.885 0 3.052 0.245</pose><geometry><cylinder><radius>0.042</radius><length>0.23092206477510976</length></cylinder></geometry><material><ambient>0.55 0.72 0.85 1.0</ambient><diffuse>0.55 0.72 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_forearm"><pose>0.27 0.19 0.705 0 1.967 -0.1526</pose><geometry><cylinder><radius>0.035</radius><length>0.2851315485876651</length></cylinder></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_hand"><pose>0.44 0.165 0.64 0 0.3 0</pose><geometry><box><size>0.09 0.06 0.03</size></box></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="r_thigh"><pose>0.38 -0.07 0.53 0 1.571 0</pose><geometry><cylinder><radius>0.075</radius><length>0.39999999999999997</length></cylinder></geometry><material><ambient>0.25 0.27 0.32 1.0</ambient><diffuse>0.25 0.27 0.32 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="r_knee"><pose>0.58 -0.07 0.53 0 0 0</pose><geometry><sphere><radius>0.07</radius></sphere></geometry><material><ambient>0.25 0.27 0.32 1.0</ambient><diffuse>0.25 0.27 0.32 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="r_shin"><pose>0.59 -0.07 0.31 0 3.096 0</pose><geometry><cylinder><radius>0.055</radius><length>0.44045431091090487</length></cylinder></geometry><material><ambient>0.25 0.27 0.32 1.0</ambient><diffuse>0.25 0.27 0.32 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="r_foot"><pose>0.65 -0.07 0.035 0 0 0</pose><geometry><box><size>0.24 0.1 0.07</size></box></geometry><material><ambient>0.12 0.12 0.12 1.0</ambient><diffuse>0.12 0.12 0.12 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_thigh"><pose>0.38 0.11 0.53 0 1.571 0</pose><geometry><cylinder><radius>0.075</radius><length>0.39999999999999997</length></cylinder></geometry><material><ambient>0.25 0.27 0.32 1.0</ambient><diffuse>0.25 0.27 0.32 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_knee"><pose>0.58 0.11 0.53 0 0 0</pose><geometry><sphere><radius>0.07</radius></sphere></geometry><material><ambient>0.25 0.27 0.32 1.0</ambient><diffuse>0.25 0.27 0.32 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_shin"><pose>0.59 0.11 0.31 0 3.096 0</pose><geometry><cylinder><radius>0.055</radius><length>0.44045431091090487</length></cylinder></geometry><material><ambient>0.25 0.27 0.32 1.0</ambient><diffuse>0.25 0.27 0.32 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_foot"><pose>0.65 0.11 0.035 0 0 0</pose><geometry><box><size>0.24 0.1 0.07</size></box></geometry><material><ambient>0.12 0.12 0.12 1.0</ambient><diffuse>0.12 0.12 0.12 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+  <model name="therapy_table">
+    <static>true</static>
+    <pose>1.05 0 0 0 0 0</pose>
+    <link name="link">
+      <visual name="top"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>0.6 1.1 0.04</size></box></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="top_c"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>0.6 1.1 0.04</size></box></geometry></collision>
+      <visual name="leg0"><pose>-0.27 -0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg0_c"><pose>-0.27 -0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry></collision>
+      <visual name="leg1"><pose>-0.27 0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg1_c"><pose>-0.27 0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry></collision>
+      <visual name="leg2"><pose>0.27 -0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg2_c"><pose>0.27 -0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry></collision>
+      <visual name="leg3"><pose>0.27 0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg3_c"><pose>0.27 0.5 0.35 0 0 0</pose><geometry><box><size>0.04 0.04 0.7</size></box></geometry></collision>
+      <visual name="cone0"><pose>-0.15 -0.35 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry><material><ambient>0.9 0.2 0.2 1.0</ambient><diffuse>0.9 0.2 0.2 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="cone0_c"><pose>-0.15 -0.35 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry></collision>
+      <visual name="cone1"><pose>-0.15 -0.1 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry><material><ambient>0.95 0.75 0.1 1.0</ambient><diffuse>0.95 0.75 0.1 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="cone1_c"><pose>-0.15 -0.1 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry></collision>
+      <visual name="cone2"><pose>-0.15 0.15 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry><material><ambient>0.2 0.7 0.3 1.0</ambient><diffuse>0.2 0.7 0.3 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="cone2_c"><pose>-0.15 0.15 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry></collision>
+      <visual name="cone3"><pose>-0.15 0.4 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry><material><ambient>0.2 0.4 0.9 1.0</ambient><diffuse>0.2 0.4 0.9 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="cone3_c"><pose>-0.15 0.4 0.8 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry></collision>
+      <visual name="pegboard"><pose>0.1 0 0.755 0 0 0</pose><geometry><box><size>0.25 0.25 0.03</size></box></geometry><material><ambient>0.95 0.95 0.95 1.0</ambient><diffuse>0.95 0.95 0.95 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="pegboard_c"><pose>0.1 0 0.755 0 0 0</pose><geometry><box><size>0.25 0.25 0.03</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="feedback_monitor">
+    <static>true</static>
+    <pose>1.75 0 0 0 0 0</pose>
+    <link name="link">
+      <visual name="base"><pose>0 0 0.015 0 0 0</pose><geometry><cylinder><radius>0.25</radius><length>0.03</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1.0</ambient><diffuse>0.2 0.2 0.2 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="base_c"><pose>0 0 0.015 0 0 0</pose><geometry><cylinder><radius>0.25</radius><length>0.03</length></cylinder></geometry></collision>
+      <visual name="pole"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.03</radius><length>1.2</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1.0</ambient><diffuse>0.3 0.3 0.3 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="pole_c"><pose>0 0 0.62 0 0 0</pose><geometry><cylinder><radius>0.03</radius><length>1.2</length></cylinder></geometry></collision>
+      <visual name="frame"><pose>0 0 1.35 0 0 0</pose><geometry><box><size>0.05 0.95 0.58</size></box></geometry><material><ambient>0.05 0.05 0.05 1.0</ambient><diffuse>0.05 0.05 0.05 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="frame_c"><pose>0 0 1.35 0 0 0</pose><geometry><box><size>0.05 0.95 0.58</size></box></geometry></collision>
+      <visual name="screen"><pose>-0.026 0 1.35 0 0 0</pose><geometry><box><size>0.01 0.88 0.5</size></box></geometry><material><ambient>0.1 0.35 0.55 1.0</ambient><diffuse>0.1 0.35 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="screen_c"><pose>-0.026 0 1.35 0 0 0</pose><geometry><box><size>0.01 0.88 0.5</size></box></geometry></collision>
+      <visual name="bar_rom"><pose>-0.032 -0.1 1.45 0 0 0</pose><geometry><box><size>0.005 0.55 0.05</size></box></geometry><material><ambient>0.2 0.85 0.4 1.0</ambient><diffuse>0.2 0.85 0.4 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="bar_rom_c"><pose>-0.032 -0.1 1.45 0 0 0</pose><geometry><box><size>0.005 0.55 0.05</size></box></geometry></collision>
+      <visual name="bar_reps"><pose>-0.032 -0.2 1.33 0 0 0</pose><geometry><box><size>0.005 0.35 0.05</size></box></geometry><material><ambient>0.95 0.75 0.1 1.0</ambient><diffuse>0.95 0.75 0.1 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="bar_reps_c"><pose>-0.032 -0.2 1.33 0 0 0</pose><geometry><box><size>0.005 0.35 0.05</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="treatment_bed">
+    <static>true</static>
+    <pose>-1.8 2.4 0 0 0 0</pose>
+    <link name="link">
+      <visual name="frame"><pose>0 0 0.55 0 0 0</pose><geometry><box><size>1.9 0.7 0.08</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="frame_c"><pose>0 0 0.55 0 0 0</pose><geometry><box><size>1.9 0.7 0.08</size></box></geometry></collision>
+      <visual name="mattress"><pose>0 0 0.65 0 0 0</pose><geometry><box><size>1.9 0.7 0.12</size></box></geometry><material><ambient>0.15 0.45 0.45 1.0</ambient><diffuse>0.15 0.45 0.45 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="mattress_c"><pose>0 0 0.65 0 0 0</pose><geometry><box><size>1.9 0.7 0.12</size></box></geometry></collision>
+      <visual name="pillow"><pose>-0.75 0 0.75 0 0 0</pose><geometry><box><size>0.3 0.5 0.08</size></box></geometry><material><ambient>0.95 0.95 0.95 1.0</ambient><diffuse>0.95 0.95 0.95 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="pillow_c"><pose>-0.75 0 0.75 0 0 0</pose><geometry><box><size>0.3 0.5 0.08</size></box></geometry></collision>
+      <visual name="leg0"><pose>-0.85 -0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg0_c"><pose>-0.85 -0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry></collision>
+      <visual name="leg1"><pose>-0.85 0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg1_c"><pose>-0.85 0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry></collision>
+      <visual name="leg2"><pose>0.85 -0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg2_c"><pose>0.85 -0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry></collision>
+      <visual name="leg3"><pose>0.85 0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="leg3_c"><pose>0.85 0.3 0.255 0 0 0</pose><geometry><box><size>0.05 0.05 0.51</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="parallel_bars">
+    <static>true</static>
+    <pose>1.5 -2.4 0 0 0 0</pose>
+    <link name="link">
+      <visual name="platform"><pose>0 0 0.02 0 0 0</pose><geometry><box><size>3.0 0.9 0.04</size></box></geometry><material><ambient>0.35 0.35 0.4 1.0</ambient><diffuse>0.35 0.35 0.4 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="platform_c"><pose>0 0 0.02 0 0 0</pose><geometry><box><size>3.0 0.9 0.04</size></box></geometry></collision>
+      <visual name="rail_-0.3"><pose>0 -0.3 0.95 0 1.571 0</pose><geometry><cylinder><radius>0.02</radius><length>2.9</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rail_-0.3_c"><pose>0 -0.3 0.95 0 1.571 0</pose><geometry><cylinder><radius>0.02</radius><length>2.9</length></cylinder></geometry></collision>
+      <visual name="post_-1.4_-0.3"><pose>-1.4 -0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="post_-1.4_-0.3_c"><pose>-1.4 -0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry></collision>
+      <visual name="post_0_-0.3"><pose>0 -0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="post_0_-0.3_c"><pose>0 -0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry></collision>
+      <visual name="post_1.4_-0.3"><pose>1.4 -0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="post_1.4_-0.3_c"><pose>1.4 -0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry></collision>
+      <visual name="rail_0.3"><pose>0 0.3 0.95 0 1.571 0</pose><geometry><cylinder><radius>0.02</radius><length>2.9</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rail_0.3_c"><pose>0 0.3 0.95 0 1.571 0</pose><geometry><cylinder><radius>0.02</radius><length>2.9</length></cylinder></geometry></collision>
+      <visual name="post_-1.4_0.3"><pose>-1.4 0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="post_-1.4_0.3_c"><pose>-1.4 0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry></collision>
+      <visual name="post_0_0.3"><pose>0 0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="post_0_0.3_c"><pose>0 0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry></collision>
+      <visual name="post_1.4_0.3"><pose>1.4 0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry><material><ambient>0.85 0.85 0.85 1.0</ambient><diffuse>0.85 0.85 0.85 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="post_1.4_0.3_c"><pose>1.4 0.3 0.505 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.93</length></cylinder></geometry></collision>
+    </link>
+  </model>
+  <model name="wall_bars">
+    <static>true</static>
+    <pose>-3.4 -0.5 0 0 0 0</pose>
+    <link name="link">
+      <visual name="side_-0.45"><pose>0 -0.45 1.2 0 0 0</pose><geometry><box><size>0.08 0.06 2.4</size></box></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="side_-0.45_c"><pose>0 -0.45 1.2 0 0 0</pose><geometry><box><size>0.08 0.06 2.4</size></box></geometry></collision>
+      <visual name="side_0.45"><pose>0 0.45 1.2 0 0 0</pose><geometry><box><size>0.08 0.06 2.4</size></box></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="side_0.45_c"><pose>0 0.45 1.2 0 0 0</pose><geometry><box><size>0.08 0.06 2.4</size></box></geometry></collision>
+      <visual name="rung0"><pose>0 0 0.15 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung0_c"><pose>0 0 0.15 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung1"><pose>0 0 0.31 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung1_c"><pose>0 0 0.31 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung2"><pose>0 0 0.47 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung2_c"><pose>0 0 0.47 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung3"><pose>0 0 0.63 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung3_c"><pose>0 0 0.63 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung4"><pose>0 0 0.79 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung4_c"><pose>0 0 0.79 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung5"><pose>0 0 0.95 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung5_c"><pose>0 0 0.95 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung6"><pose>0 0 1.11 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung6_c"><pose>0 0 1.11 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung7"><pose>0 0 1.27 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung7_c"><pose>0 0 1.27 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung8"><pose>0 0 1.43 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung8_c"><pose>0 0 1.43 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung9"><pose>0 0 1.59 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung9_c"><pose>0 0 1.59 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung10"><pose>0 0 1.75 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung10_c"><pose>0 0 1.75 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung11"><pose>0 0 1.91 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung11_c"><pose>0 0 1.91 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung12"><pose>0 0 2.07 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung12_c"><pose>0 0 2.07 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+      <visual name="rung13"><pose>0 0 2.23 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry><material><ambient>0.72 0.58 0.42 1.0</ambient><diffuse>0.72 0.58 0.42 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="rung13_c"><pose>0 0 2.23 1.571 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.84</length></cylinder></geometry></collision>
+    </link>
+  </model>
+  <model name="exercise_ball">
+    <static>true</static>
+    <pose>-1.4 -1.6 0 0 0 0</pose>
+    <link name="link">
+      <visual name="ball"><pose>0 0 0.33 0 0 0</pose><geometry><sphere><radius>0.32</radius></sphere></geometry><material><ambient>0.85 0.25 0.25 1.0</ambient><diffuse>0.85 0.25 0.25 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="ball_c"><pose>0 0 0.33 0 0 0</pose><geometry><sphere><radius>0.32</radius></sphere></geometry></collision>
+    </link>
+  </model>
+  <model name="dumbbell_rack">
+    <static>true</static>
+    <pose>-2.9 1.6 0 0 0 0</pose>
+    <link name="link">
+      <visual name="shelf"><pose>0 0 0.6 0 0 0</pose><geometry><box><size>0.4 1.0 0.05</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="shelf_c"><pose>0 0 0.6 0 0 0</pose><geometry><box><size>0.4 1.0 0.05</size></box></geometry></collision>
+      <visual name="stand"><pose>0.1 0 0.3 0 0 0</pose><geometry><box><size>0.05 1.0 0.6</size></box></geometry><material><ambient>0.55 0.57 0.6 1.0</ambient><diffuse>0.55 0.57 0.6 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="stand_c"><pose>0.1 0 0.3 0 0 0</pose><geometry><box><size>0.05 1.0 0.6</size></box></geometry></collision>
+      <visual name="db0"><pose>0 -0.4 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry><material><ambient>0.2 0.3 0.8 1.0</ambient><diffuse>0.2 0.3 0.8 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="db0_c"><pose>0 -0.4 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry></collision>
+      <visual name="db1"><pose>0 -0.2 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry><material><ambient>0.35 0.3 0.68 1.0</ambient><diffuse>0.35 0.3 0.68 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="db1_c"><pose>0 -0.2 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry></collision>
+      <visual name="db2"><pose>0 0 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry><material><ambient>0.5 0.3 0.56 1.0</ambient><diffuse>0.5 0.3 0.56 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="db2_c"><pose>0 0 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry></collision>
+      <visual name="db3"><pose>0 0.2 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry><material><ambient>0.6499999999999999 0.3 0.44000000000000006 1.0</ambient><diffuse>0.6499999999999999 0.3 0.44000000000000006 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="db3_c"><pose>0 0.2 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry></collision>
+      <visual name="db4"><pose>0 0.4 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry><material><ambient>0.8 0.3 0.32000000000000006 1.0</ambient><diffuse>0.8 0.3 0.32000000000000006 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="db4_c"><pose>0 0.4 0.67 1.571 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.25</length></cylinder></geometry></collision>
+    </link>
+  </model>
+  <model name="therapist">
+    <static>true</static>
+    <pose>0.55 -0.85 0 0 0 2</pose>
+    <link name="link">
+      <visual name="torso"><pose>0 0 1.22 0 0 0</pose><geometry><box><size>0.22 0.38 0.55</size></box></geometry><material><ambient>0.3 0.62 0.55 1.0</ambient><diffuse>0.3 0.62 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="hips"><pose>0 0 0.88 0 0 0</pose><geometry><box><size>0.22 0.36 0.15</size></box></geometry><material><ambient>0.3 0.62 0.55 1.0</ambient><diffuse>0.3 0.62 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="neck"><pose>0 0 1.53 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>0.1</length></cylinder></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="head"><pose>0 0 1.66 0 0 0</pose><geometry><sphere><radius>0.11</radius></sphere></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="hair"><pose>-0.015 0 1.69 0 0 0</pose><geometry><sphere><radius>0.112</radius></sphere></geometry><material><ambient>0.15 0.1 0.07 1.0</ambient><diffuse>0.15 0.1 0.07 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="r_leg"><pose>0 -0.1 0.44 0 3.142 0</pose><geometry><cylinder><radius>0.065</radius><length>0.76</length></cylinder></geometry><material><ambient>0.3 0.62 0.55 1.0</ambient><diffuse>0.3 0.62 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="r_shoe"><pose>0.05 -0.1 0.035 0 0 0</pose><geometry><box><size>0.26 0.1 0.07</size></box></geometry><material><ambient>0.95 0.95 0.95 1.0</ambient><diffuse>0.95 0.95 0.95 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_leg"><pose>0 0.1 0.44 0 3.142 0</pose><geometry><cylinder><radius>0.065</radius><length>0.76</length></cylinder></geometry><material><ambient>0.3 0.62 0.55 1.0</ambient><diffuse>0.3 0.62 0.55 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_shoe"><pose>0.05 0.1 0.035 0 0 0</pose><geometry><box><size>0.26 0.1 0.07</size></box></geometry><material><ambient>0.95 0.95 0.95 1.0</ambient><diffuse>0.95 0.95 0.95 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="r_arm"><pose>0.01 -0.235 1.215 0 3.065 -0.9828</pose><geometry><cylinder><radius>0.04</radius><length>0.471380949975707</length></cylinder></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_upper"><pose>0.025 0.23 1.315 0 2.945 0.3805</pose><geometry><cylinder><radius>0.04</radius><length>0.2753179979587241</length></cylinder></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="l_fore"><pose>0.175 0.195 1.165 0 1.683 -0.3456</pose><geometry><cylinder><radius>0.035</radius><length>0.26739483914241874</length></cylinder></geometry><material><ambient>0.87 0.7 0.58 1.0</ambient><diffuse>0.87 0.7 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="tablet"><pose>0.32 0.1 1.17 0 0.4 0</pose><geometry><box><size>0.18 0.25 0.015</size></box></geometry><material><ambient>0.1 0.1 0.1 1.0</ambient><diffuse>0.1 0.1 0.1 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+</world>
+</sdf>

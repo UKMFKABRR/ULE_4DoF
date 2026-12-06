@@ -4,59 +4,39 @@
 <xacro:property name="body_color" value="Gazebo/Silver" />
 
 <gazebo>
-  <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
-    <robotNamespace>/ule_assembly_controller</robotNamespace>
+  <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+    <parameters>$(find ule_assembly_description)/config/controllers.yaml</parameters>
   </plugin>
 </gazebo>
 
-<gazebo reference="base_link">
-  <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
-  <gravity>true</gravity>
-</gazebo>
+<xacro:macro name="ule_link_gz" params="name">
+  <gazebo reference="${name}">
+    <material>${body_color}</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+</xacro:macro>
 
-<gazebo reference="Solid_2_v1_1">
-  <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
-</gazebo>
+<xacro:ule_link_gz name="base_link"/>
+<xacro:ule_link_gz name="Solid_2_v1_1"/>
+<xacro:ule_link_gz name="Solid_3_v1_1"/>
+<xacro:ule_link_gz name="Solid_4_v1_1"/>
+<xacro:ule_link_gz name="Solid_5_v1_1"/>
+<xacro:ule_link_gz name="shoulder_rot_link"/>
 
-<gazebo reference="Solid_3_v1_1">
-  <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
-</gazebo>
-
-<gazebo reference="Solid_4_v1_1">
-  <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
-</gazebo>
-
-<gazebo reference="Solid_5_v1_1">
-  <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
-</gazebo>
-
+<!-- Force/torque on the shoulder joint Rev1 -->
 <gazebo reference="Rev1">
-    <provideFeedback>true</provideFeedback>
+  <provideFeedback>true</provideFeedback>
 </gazebo>
 <gazebo>
-
-<plugin name="ft_sensor" filename="libgazebo_ros_ft_sensor.so">
-        <updateRate>100.0</updateRate>
-        <topicName>Rev1_sensor_topic</topicName>
-        <jointName>Rev1</jointName>
-    </plugin>
+  <plugin name="ft_sensor" filename="libgazebo_ros_ft_sensor.so">
+    <ros>
+      <remapping>wrench:=Rev1_sensor_topic</remapping>
+    </ros>
+    <update_rate>100.0</update_rate>
+    <joint_name>Rev1</joint_name>
+  </plugin>
 </gazebo>
-
-
 
 </robot>
