@@ -13,6 +13,7 @@ Needs the simulation with the trajectory controller running:
     ros2 launch ule_assembly_description rehab.launch.py
     ros2 run ule_control rom_gui
 """
+import json
 import signal
 import threading
 import time
@@ -32,7 +33,7 @@ from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import JointState
-from std_msgs.msg import ColorRGBA
+from std_msgs.msg import ColorRGBA, String
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 from visualization_msgs.msg import Marker, MarkerArray
 
@@ -62,6 +63,7 @@ class UleInterface(Node):
         self.client = ActionClient(self, FollowJointTrajectory,
                                    f'/{ctrl}/follow_joint_trajectory')
         self.marker_pub = self.create_publisher(MarkerArray, '/ule_control/hand_path', 1)
+        self.status_pub = self.create_publisher(String, '/rehab/status', 10)  # monitor
         self.create_subscription(JointState, '/joint_states', self.on_joint_state, 20)
 
         self.lock = threading.Lock()
@@ -376,6 +378,15 @@ class RomGui:
             self.progress['value'] = 1.0
         if ros.message:
             text += f'\n{ros.message}'
+        # session status for the patient monitor (rehab_monitor)
+        ex = self.exercise()
+        rep_now = 0
+        if el is not None and self.plan is not None and self.plan.rep_starts:
+            rep_now = sum(1 for s0 in self.plan.rep_starts if el >= s0)
+        ros.status_pub.publish(String(data=json.dumps({
+            'state': ros.state, 'exercise': f'{ex.group} {ex.label}',
+            'rep': rep_now, 'reps': len(self.plan.rep_starts) if self.plan else None,
+            'rom_scale': self.rom.get() / 100})))
         if not ros.client.server_is_ready():
             text += '\n(waiting for trajectory controller - is rehab.launch.py running?)'
         self.status.config(text=f'{self.exercise().group}: {self.exercise().label}\n{text}')
