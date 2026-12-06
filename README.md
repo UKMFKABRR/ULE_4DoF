@@ -2,6 +2,8 @@
 
 Simulation and control of a 4-DoF upper limb exoskeleton on **ROS 2 Humble**,
 using Gazebo Fortress and `ros2_control`.
+Credit to my former student Mohamad Ilmi Bin Mohd Fuzi for the ROS1 repo.
+
 
 | Package | What it contains |
 |---|---|
