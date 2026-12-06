@@ -118,13 +118,11 @@ is reduced by 10 %.
 - The monitor image is drawn by `ros2 run ule_control rehab_monitor` (started by
   `rehab_actor.launch.py`), published on `/rehab/monitor_image` and shown on the screen with the
   `gazebo_ros_video` plugin. It uses the controller state and `/rehab/status`, which both
-  `rehab_controller.py` and `rom_gui` publish.
-  
+  `rehab_controller.py` and `rom_gui` publish.  
 Joint states: `/joint_states`. Rev1 force/torque: `/Rev1_sensor_topic`
 (needs `sudo apt install ros-humble-gazebo-plugins`).
+`ule_python/scripts/*.py` are the original ROS 1 (rospy) scripts and are not installed;
+to port them, publish a `Float64MultiArray` of 5 joint angles to `/position_controller/commands`.
 
 ### Figure of the simulation
 <img width="1600" height="828" alt="image" src="https://github.com/user-attachments/assets/779288bb-0b4d-4a85-b574-9b0ff6561852" />
-
-`ule_python/scripts/*.py` are the original ROS 1 (rospy) scripts and are not installed;
-to port them, publish a `Float64MultiArray` of 5 joint angles to `/position_controller/commands`.
