@@ -32,39 +32,93 @@ ros2 launch ule_assembly_description display.launch.py
 ```
 
 ## Rehabilitation scenario
-```bash
-# Clinic room: ULE on a chair-mounted pedestal, seated patient with the right
-# arm strapped in (adds arm mass to the exo links), therapist, therapy table
-ros2 launch ule_assembly_description rehab.launch.py   # patient_mass:=60.0 gui:=false rviz:=true
 
-# 2nd terminal: therapy session controller (minimum-jerk passive ROM exercises)
-ros2 run ule_python rehab_controller.py
+A simulated clinic: the ULE on a chair-mounted pedestal, a seated patient with the right arm
+strapped in (the arm mass loads the exo links), a therapist, a therapy table and a monitor.
+There are two versions of the clinic; both run the same sessions.
+
+| Launch file | Patient and therapist | Monitor in front of the patient |
+|---|---|---|
+| `rehab.launch.py` | simple primitive figures (original) | static display |
+| `rehab_actor.launch.py` | Gazebo actor human, still therapist | **live joint trajectories of the session** |
+
+### How to run a rehab session
+
+Every terminal needs the workspace sourced first:
+```bash
+cd ~/2022ule_ws && source /opt/ros/humble/setup.bash && source install/setup.bash
+```
+
+**Step 1 - terminal 1: start the clinic** (wait until the log shows
+`activated rehab_trajectory_controller`, about 10-30 s)
+```bash
+ros2 launch ule_assembly_description rehab_actor.launch.py   # actor clinic with live monitor
+# or
+ros2 launch ule_assembly_description rehab.launch.py         # original clinic
+```
+Options for both: `patient_mass:=60.0` (kg, scales the arm load), `gui:=false` (headless),
+`rviz:=true` (RViz2 with the hand path). `rehab_actor.launch.py` also takes `monitor:=false`.
+
+**Step 2 - terminal 2: run the session**, either automatically or from the GUI.
+
+*A. Automatic therapy session* (minimum-jerk passive range-of-motion exercises, run one after
+another; starts by itself and ends with `therapy session complete`):
+```bash
+ros2 run ule_python rehab_controller.py                       # all exercises, 3 reps each
 ros2 run ule_python rehab_controller.py --ros-args \
     -p exercises:="['shoulder_flexion','elbow_flexion']" -p repetitions:=5 \
-    -p cycle_time:=8.0 -p rom_scale:=0.6
-
-ros2 topic echo /rehab/status                          # exercise, rep, state (JSON)
-ros2 service call /rehab/stop  std_srvs/srv/Trigger    # stop + hold arm
-ros2 service call /rehab/start std_srvs/srv/Trigger    # (re)start session
+    -p cycle_time:=8.0 -p rom_scale:=0.6                      # custom session
 ```
-Exercises: `shoulder_flexion`, `shoulder_abduction`, `shoulder_rotation`, `elbow_flexion`, `wrist_rotation`,
-`reach_forward`, `diagonal_reach`. Other parameters: `hold_time`, `rest_time`, `autostart`.
-If a joint lags its target by more than 0.35 rad (patient resisting; set in
-`config/controllers.yaml`) the repetition is aborted, the arm is held, and that
-exercise's range is reduced by 10 %.
 
-`rehab.launch.py` activates `rehab_trajectory_controller` (JointTrajectoryController) and
-loads `position_controller` inactive. To use `ule_demo.py` there, switch:
-`ros2 control switch_controllers --deactivate rehab_trajectory_controller --activate position_controller`
+| Parameter | Default | Meaning |
+|---|---|---|
+| `exercises` | all | `shoulder_flexion`, `shoulder_abduction`, `shoulder_rotation`, `elbow_flexion`, `wrist_rotation`, `reach_forward`, `diagonal_reach` |
+| `repetitions` | 3 | repetitions per exercise |
+| `cycle_time` | 6.0 | seconds per repetition |
+| `rom_scale` | 0.8 | fraction of the clinical range of motion (0-1) |
+| `hold_time`, `rest_time` | 1.0, 2.0 | pause at the end of range / between exercises (s) |
+| `autostart` | true | start immediately (false: wait for `/rehab/start`) |
 
-## ROM exercise GUI (`ule_control`)
+*B. Interactive ROM exercise GUI* (`ule_control`): pick an exercise, range and speed, press
+Start, and see planned vs measured joint angles and the hand path live:
 ```bash
-ros2 launch ule_assembly_description rehab.launch.py     # rviz:=true to see the hand path
 ros2 run ule_control rom_gui
 ```
 Shoulder (3 DoF: flexion/extension, abduction/adduction, internal/external rotation,
-circumduction) and elbow (1 DoF: flexion/extension) exercises, with planned vs measured
-joint angles and hand path plotted live. See `ule_control/README.md`.
+circumduction) and elbow (1 DoF: flexion/extension). See `ule_control/README.md`.
+
+**Step 3 - follow and control the session** (any terminal)
+```bash
+ros2 topic echo /rehab/status                          # exercise, rep, state (JSON)
+ros2 service call /rehab/stop  std_srvs/srv/Trigger    # stop and hold the arm (controller A)
+ros2 service call /rehab/start std_srvs/srv/Trigger    # (re)start the session (controller A)
+```
+In `rehab_actor.launch.py` the monitor in front of the patient shows the session as in a clinic:
+exercise, repetition, state and elapsed time, and for shoulder abduction, flexion, rotation and
+elbow flexion the target (blue band) vs the patient's angle (orange) over the last 20 s, with
+the range of motion reached.
+
+**Step 4 - stop:** press `Ctrl-C` in terminal 2, then in terminal 1 (this closes Gazebo).
+
+Safety behaviour: if a joint lags its target by more than 0.35 rad (patient resisting; set in
+`config/controllers.yaml`) the repetition is aborted, the arm is held, and that exercise's range
+is reduced by 10 %.
+
+### Notes
+- Both launch files activate `rehab_trajectory_controller` (JointTrajectoryController) and load
+  `position_controller` inactive. To use `ule_demo.py` there, switch:
+  `ros2 control switch_controllers --deactivate rehab_trajectory_controller --activate position_controller`
+- Actor clinic files: world `worlds/rehab_actor_room.world`, arm `urdf/patient_arm_actor.xacro`
+  (robot built with `patient_model:=actor`). The seated patient (`sitting.dae`,
+  https://gazebosim.org/docs/harmonic/actors/) is posed by `tools/pose_patient.py`: the forearm
+  lies parallel on the forearm brace and the hand grips the post on the end link; the arm is
+  split into upper arm / forearm / hand meshes fixed to the exo links, so it moves with the ULE.
+  The therapist (`stand.dae`) is posed by `tools/pose_therapist.py`. Regenerate the room with
+  `tools/gen_world.py`.
+- The monitor image is drawn by `ros2 run ule_control rehab_monitor` (started by
+  `rehab_actor.launch.py`), published on `/rehab/monitor_image` and shown on the screen with the
+  `gazebo_ros_video` plugin. It uses the controller state and `/rehab/status`, which both
+  `rehab_controller.py` and `rom_gui` publish.
 
 Joint states: `/joint_states`. Rev1 force/torque: `/Rev1_sensor_topic`
 (needs `sudo apt install ros-humble-gazebo-plugins`).

@@ -5,10 +5,15 @@
 <xacro:include filename="$(find ule_assembly_description)/urdf/ule_assembly.trans" />
 <xacro:include filename="$(find ule_assembly_description)/urdf/ule_assembly.gazebo" />
 
-<!-- patient:=true straps a patient's right arm into the exoskeleton (rehab.launch.py) -->
+<!-- patient:=true straps a patient's right arm into the exoskeleton (rehab.launch.py);
+     patient_model:=actor uses the Gazebo actor human arm (rehab_actor.launch.py) -->
 <xacro:arg name="patient" default="false"/>
+<xacro:arg name="patient_model" default="primitive"/>
 <xacro:arg name="patient_mass" default="60.0"/>
-<xacro:if value="$(arg patient)">
+<xacro:if value="${'$(arg patient)' == 'true' and '$(arg patient_model)' == 'actor'}">
+  <xacro:include filename="$(find ule_assembly_description)/urdf/patient_arm_actor.xacro" />
+</xacro:if>
+<xacro:if value="${'$(arg patient)' == 'true' and '$(arg patient_model)' != 'actor'}">
   <xacro:include filename="$(find ule_assembly_description)/urdf/patient_arm.xacro" />
 </xacro:if>
 <!-- Anchor the exoskeleton frame to the world so it does not tip over -->
@@ -149,8 +154,10 @@
 <link name="shoulder_rot_link">
   <inertial>
     <origin xyz="0 0 0" rpy="0 0 0"/>
-    <mass value="0.05"/>
-    <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" iyz="0" ixz="0"/>
+    <!-- realistic bearing mass and inertia, a near-massless link between heavy ones
+         makes the ODE solver unstable -->
+    <mass value="0.3"/>
+    <inertia ixx="3e-4" iyy="3e-4" izz="4e-4" ixy="0" iyz="0" ixz="0"/>
   </inertial>
   <visual>
     <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -160,7 +167,7 @@
 </link>
 
 <joint name="Rev5" type="revolute">
-  <origin xyz="0 0.038 -0.20" rpy="0 0 0"/>
+  <origin xyz="0 0.063 -0.20" rpy="0 0 0"/>
   <parent link="Solid_3_v1_1"/>
   <child link="shoulder_rot_link"/>
   <axis xyz="0.0 0.0 1.0"/>
@@ -170,7 +177,7 @@
 
 <joint name="Rev3" type="revolute">
   <!-- original Solid_3 to Rev3 offset (-2.9e-05 0.012 -0.22497) minus the Rev5 offset -->
-  <origin xyz="-2.9e-05 -0.026 -0.02497" rpy="0 0 0"/>
+  <origin xyz="-2.9e-05 -0.051 -0.02497" rpy="0 0 0"/>
   <parent link="shoulder_rot_link"/>
   <child link="Solid_4_v1_1"/>
   <axis xyz="-0.0 1.0 0.0"/>

@@ -19,6 +19,7 @@ setup(
     entry_points={
         'console_scripts': [
             'rom_gui = ule_control.rom_gui:main',
+            'rehab_monitor = ule_control.rehab_monitor:main',
         ],
     },
 )

@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<!-- Patient right arm (actor human version, patient_model:=actor) strapped into the ULE. The meshes come from the Gazebo actor
+     human (media/models/sitting.dae) posed into the exoskeleton by
+     tools/pose_patient.py. Upper arm hangs from the shoulder, the forearm
+     rests on the forearm brace with the elbow on the Rev3 axis, and the hand grips the
+     vertical post. Each segment is fixed to the exoskeleton link it rides on, so
+     Gazebo lumps its mass into that link and the controller carries the arm load.
+     Segment masses use the Winter anthropometric fractions of total body mass. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:property name="m_body" value="$(arg patient_mass)"/>
+<xacro:property name="mesh_dir" value="package://ule_assembly_description/meshes/patient"/>
+
+<!-- inertia of a solid cylinder along z -->
+<xacro:macro name="patient_segment" params="name parent mesh mass com r l">
+  <link name="${name}">
+    <inertial>
+      <origin xyz="${com}" rpy="0 0 0"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass * (3*r*r + l*l) / 12}" iyy="${mass * (3*r*r + l*l) / 12}"
+               izz="${mass * r * r / 2}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir}/${mesh}"/></geometry>
+    </visual>
+  </link>
+  <joint name="${name}_strap" type="fixed">
+    <parent link="${parent}"/>
+    <child link="${name}"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+</xacro:macro>
+
+<!-- mesh vertices are already expressed in the parent link frame -->
+<xacro:patient_segment name="patient_upper_arm" parent="Solid_3_v1_1"
+    mesh="patient_upper_arm.dae" mass="${0.028 * m_body}"
+    com="0 0.063 -0.10" r="0.043" l="0.20"/>
+<xacro:patient_segment name="patient_forearm" parent="Solid_4_v1_1"
+    mesh="patient_forearm.dae" mass="${0.016 * m_body}"
+    com="0.12 0.033 0.016" r="0.031" l="0.25"/>
+<xacro:patient_segment name="patient_hand" parent="Solid_5_v1_1"
+    mesh="patient_hand.dae" mass="${0.006 * m_body}"
+    com="0.06 -0.02 0.045" r="0.035" l="0.10"/>
+
+</robot>

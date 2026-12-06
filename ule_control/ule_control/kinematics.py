@@ -55,16 +55,16 @@ def _rot(axis, a):
     return T
 
 
-# Hand centre on the handle (patient_hand in patient_arm.xacro), in Solid_5 frame
-HAND_OFFSET = np.array([0.052, 0.0, 0.06, 1.0])
+# Grip point: centre of the vertical post the patient holds, in Solid_5 frame
+HAND_OFFSET = np.array([0.09, 0.0, 0.05, 1.0])
 
 
 def hand_position(q):
     """Hand centre in the robot's `world` frame (m) for joint vector q."""
     T = (_trans(-0.023592, -0.100266, 0.352837) @ _rot('x', q[R1])      # Rev1
          @ _trans(0.09697, -0.103, 2.9e-05) @ _rot('y', q[R2])          # Rev2
-         @ _trans(0.0, 0.038, -0.20) @ _rot('z', q[R5])                 # Rev5
-         @ _trans(-2.9e-05, -0.026, -0.02497) @ _rot('y', q[R3])        # Rev3
+         @ _trans(0.0, 0.063, -0.20) @ _rot('z', q[R5])                 # Rev5
+         @ _trans(-2.9e-05, -0.051, -0.02497) @ _rot('y', q[R3])        # Rev3
          @ _trans(0.25, 0.03, -0.008) @ _rot('z', q[R4]))               # Rev4
     return (T @ HAND_OFFSET)[:3]
 
